@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aliança Verde MS | Plantas Nativas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #2e7d32;
+            --color-secondary: #558b2f;
+            --color-accent: #f9a825;
+            --color-light: #f1f8e9;
+            --color-dark: #1b5e20;
+            --color-pantanal: #4db6ac;
+            --color-cerrado: #dce775;
+            --color-mata: #78909c;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            background-color: #f8fdf7;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--color-dark);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(to right, var(--color-primary), var(--color-secondary));
+            color: white;
+            padding: 1.5rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            color: var(--color-accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-accent);
+            transition: var(--transition);
+        }
+        
+        nav a:hover:after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1673&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            animation: fadeIn 1.5s ease;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--color-accent);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #e59800;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Sections */
+        section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--color-accent);
+            margin: 10px auto;
+        }
+        
+        /* About */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+        
+        .about-image:hover {
+            transform: translateY(-10px);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Biomas Section */
+        .biomas {
+            background-color: var(--color-light);
+        }
+        
+        .biomas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .bioma-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .bioma-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .bioma-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .bioma-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .bioma-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .bioma-card:hover .bioma-image img {
+            transform: scale(1.1);
+        }
+        
+        .bioma-tag {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .bioma-info {
+            padding: 1.5rem;
+        }
+        
+        .bioma-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--color-primary);
+        }
+        
+        .bioma-specs {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .spec {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        /* Plants Grid */
+        .plants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .plant-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .plant-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .plant-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .plant-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .plant-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .plant-card:hover .plant-image img {
+            transform: scale(1.1);
+        }
+        
+        .plant-info {
+            padding: 1.5rem;
+        }
+        
+        .plant-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--color-primary);
+        }
+        
+        .plant-specs {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        /* Map */
+        .map-section {
+            background-color: var(--color-light);
+        }
+        
+        .map-container {
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .gallery-item {
+            height: 250px;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            padding: 1rem;
+            color: white;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, var(--color-dark), var(--color-primary));
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            color: var(--color-accent);
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--color-accent);
+        }
+        
+        .footer-column p, .footer-column li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-column a:hover {
+            color: var(--color-accent);
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--color-accent);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1.2rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 0.8rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-content {
+                padding: 0 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .btn {
+                padding: 0.6rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <img src="imagem cidade.png" alt="Logo de Brasilândia-MS" style="height: 40px;">
+                <span>Aliança Verde MS</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#about">Sobre</a></li>
+                    <li><a href="#biomas">Biomas</a></li>
+                    <li><a href="#plants">Espécies</a></li>
+                    <li><a href="#map">Distribuição</a></li>
+                    <li><a href="#gallery">Galeria</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <div>
+                <h1>Descubra a Flora Nativa do Mato Grosso do Sul</h1>
+                <p>Explore a riqueza da biodiversidade de árvores e plantas nativas do nosso estado</p>
+                <a href="#biomas" class="btn">Conheça os Biomas</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Sobre Nossa Flora</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>O Mato Grosso do Sul possui uma impressionante diversidade de ecossistemas, incluindo o Pantanal, o Cerrado e a Mata Atlântica, que abrigam uma vasta gama de espécies vegetais nativas.</p>
+                    <p>Neste site, você encontrará informações detalhadas sobre as árvores e plantas características da nossa região, suas aplicações, importância ecológica e muito mais.</p>
+                    <p>Nosso objetivo é promover o conhecimento e a conservação da flora sul-mato-grossense, incentivando o plantio de espécies nativas em projetos de reflorestamento e paisagismo.</p>
+                    <a href="#plants" class="btn">Ver Espécies</a>
+                </div>
+                <div class="about-image">
+                    <img src="arvore.jpg" alt="Vegetação nativa do Mato Grosso do Sul">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Biomas Section -->
+    <section id="biomas" class="biomas">
+        <div class="container">
+            <h2 class="section-title">Biomas do Mato Grosso do Sul</h2>
+            <div class="biomas-grid">
+                <!-- Bioma 1 -->
+                <div class="bioma-card">
+                    <div class="bioma-image">
+                        <img src="pantanal.jpeg" alt="Pantanal">
+                        <div class="bioma-tag" style="color: var(--color-pantanal);">Pantanal</div>
+                    </div>
+                    <div class="bioma-info">
+                        <h3>Pantanal</h3>
+                        <div class="bioma-specs">
+                            <div class="spec">
+                                <i class="fas fa-water"></i>
+                                <span>Áreas alagáveis</span>
+                            </div>
+                            <div class="spec">
+                                <i class="fas fa-expand-arrows-alt"></i>
+                                <span>Maior planície alagável</span>
+                            </div>
+                        </div>
+                        <p>O Pantanal é a maior planície alagável do mundo, com uma rica biodiversidade. Sua vegetação é composta por espécies adaptadas a períodos de cheia e seca, como o buriti, a palmeira acuri e o cambará.</p>
+                    </div>
+                </div>
+                
+                <!-- Bioma 2 -->
+                <div class="bioma-card">
+                    <div class="bioma-image">
+                        <img src="cerrado.webp" alt="Cerrado">
+                        <div class="bioma-tag" style="color: var(--color-cerrado);">Cerrado</div>
+                    </div>
+                    <div class="bioma-info">
+                        <h3>Cerrado</h3>
+                        <div class="bioma-specs">
+                            <div class="spec">
+                                <i class="fas fa-tree"></i>
+                                <span>Savana brasileira</span>
+                            </div>
+                            <div class="spec">
+                                <i class="fas fa-seedling"></i>
+                                <span>Vegetação rasteira</span>
+                            </div>
+                        </div>
+                        <p>O Cerrado é a segunda maior formação vegetal da América do Sul, caracterizado por árvores de troncos retorcidos e cascas grossas. Abriga espécies como pequi, barbatimão, cagaita e pau-santo.</p>
+                    </div>
+                </div>
+                
+                <!-- Bioma 3 -->
+                <div class="bioma-card">
+                    <div class="bioma-image">
+                        <img src="mataatlantica.png" alt="Mata Atlântica">
+                        <div class="bioma-tag" style="color: var(--color-mata);">Mata Atlântica</div>
+                    </div>
+                    <div class="bioma-info">
+                        <h3>Mata Atlântica</h3>
+                        <div class="bioma-specs">
+                            <div class="spec">
+                                <i class="fas fa-mountain"></i>
+                                <span>Regiões serranas</span>
+                            </div>
+                            <div class="spec">
+                                <i class="fas fa-cloud-rain"></i>
+                                <span>Alta pluviosidade</span>
+                            </div>
+                        </div>
+                        <p>No MS, a Mata Atlântica ocorre principalmente na região sudeste, com florestas densas e grande diversidade de espécies. Destacam-se o palmito-juçara, a canela, o ipê e diversas espécies de orquídeas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plants Section -->
+    <section id="plants" class="plants">
+        <div class="container">
+            <h2 class="section-title">Espécies Nativas</h2>
+            <div class="plants-grid">
+                <!-- Plant 1 -->
+                <div class="plant-card">
+                    <div class="plant-image">
+                        <img src="ypeamarelo.jpeg" alt="Ipê Amarelo">
+                    </div>
+                    <div class="plant-info">
+                        <h3>Ipê Amarelo</h3>
+                        <p>Handroanthus albus | Família: Bignoniaceae</p>
+                        <div class="plant-specs">
+                            <div class="spec">
+                                <i class="fas fa-ruler-vertical"></i>
+                                <span>Até 30m</span>
+                            </div>
+                            <div class="spec">
+                                <i class="fas fa-sun"></i>
+                                <span>Sol pleno</span>
+                            </div>
+                        </div>
+                        <p>Árvore símbolo do Brasil, conhecida por sua exuberante floração amarela no inverno e primavera.</p>
+                    </div>
+                </div>
+                
+                <!-- Plant 2 -->
+                <div class="plant-card">
+                    <div class="plant-image">
+                        <img src="pequi.jpg" alt="Pequi">
+                    </div>
+                    <div class="plant-info">
+                        <h3>Pequi</h3>
+                        <p>Caryocar brasiliense | Família: Caryocaraceae</p>
+                        <div class="plant-specs">
+                            <div class="spec">
+                                <i class="fas fa-ruler-vertical"></i>
+                                <span>6-10m</span>
+                            </div>
+                            <div class="spec">
+                                <i class="fas fa-sun"></i>
+                                <span>Sol pleno</span>
+                            </div>
+                        </div>
+                        <p>Fruteira nativa do Cerrado, produz o famoso pequi, utilizado na culinária regional.</p>
+                    </div>
+                </div>
+                
+                <!-- Plant 3 -->
+                <div class="plant-card">
+                    <div class="plant-image">
+                        <img src="aroeira.jpg" alt="Aroeira">
+                    </div>
+                    <div class="plant-info">
+                        <h3>Aroeira</h3>
+                        <p>Schinus terebinthifolia | Família: Anacardiaceae</p>
+                        <div class="plant-specs">
+                            <div class="spec">
+                                <i class="fas fa-ruler-vertical"></i>
+                                <span>5-10m</span>
+                            </div>
+                            <div class="spec">
+                                <i class="fas fa-sun"></i>
+                                <span>Meia-sombra</span>
+                            </div>
+                        </div>
+                        <p>Árvore pioneira com propriedades medicinais, produz frutos vermelhos apreciados por aves.</p>
+                    </div>
+                </div>
+                
+                <!-- Plant 4 -->
+                <div class="plant-card">
+                    <div class="plant-image">
+                        <img src="paubrasil.jpg" alt="Pau-Brasil">
+                    </div>
+                    <div class="plant-info">
+                        <h3>Pau-Brasil</h3>
+                        <p>Paubrasilia echinata | Família: Fabaceae</p>
+                        <div class="plant-specs">
+                            <div class="spec">
+                                <i class="fas fa-ruler-vertical"></i>
+                                <span>10-15m</span>
+                            </div>
+                            <div class="spec">
+                                <i class="fas fa-sun"></i>
+                                <span>Sol pleno</span>
+                            </div>
+                        </div>
+                        <p>Árvore histórica que deu nome ao país, com madeira nobre e valor cultural inestimável.</p>
+                    </div>
+                </div>
+                
+                <!-- Plant 5 -->
+                <div class="plant-card">
+                    <div class="plant-image">
+                        <img src="buriti.jpg" alt="Buriti">
+                    </div>
+                    <div class="plant-info">
+                        <h3>Buriti</h3>
+                        <p>Mauritia flexuosa | Família: Arecaceae</p>
+                        <div class="plant-specs">
+                            <div class="spec">
+                                <i class="fas fa-ruler-vertical"></i>
+                                <span>Até 35m</span>
+                            </div>
+                            <div class="spec">
+                                <i class="fas fa-tint"></i>
+                                <span>Áreas alagadas</span>
+                            </div>
+                        </div>
+                        <p>Palmeira típica de veredas e áreas úmidas, com múltiplos usos para comunidades tradicionais.</p>
+                    </div>
+                </div>
+                
+                <!-- Plant 6 -->
+                <div class="plant-card">
+                    <div class="plant-image">
+                        <img src="jatoba.jpg" alt="Jatobá">
+                    </div>
+                    <div class="plant-info">
+                        <h3>Jatobá</h3>
+                        <p>Hymenaea courbaril | Família: Fabaceae</p>
+                        <div class="plant-specs">
+                            <div class="spec">
+                                <i class="fas fa-ruler-vertical"></i>
+                                <span>Até 20m</span>
+                            </div>
+                            <div class="spec">
+                                <i class="fas fa-sun"></i>
+                                <span>Sol pleno</span>
+                            </div>
+                        </div>
+                        <p>Árvore de grande porte com frutos comestíveis e madeira de alta resistência.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="map" class="map-section">
+        <div class="container">
+            <h2 class="section-title">Distribuição Geográfica</h2>
+            <div class="map-container">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7574335.116758428!2d-58.53759756562499!3d-20.33207399999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x947e848d5a4c8c75%3A0xac8522692f750d4!2sMato%20Grosso%20do%20Sul!5e0!3m2!1spt-BR!2sbr!4v1716309855393!5m2!1spt-BR!2sbr"
+                    width="100%"
+                    height="100%"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Galeria de Fotos</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="mataciliar.jpg" alt="Floresta nativa">
+                    <div class="gallery-overlay">
+                        <h3>Mata Ciliar</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="cerradomatogrosso.jpeg" alt="Cerrado">
+                    <div class="gallery-overlay">
+                        <h3>Cerrado Sul-Mato-Grossense</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="vegetaçao.jpeg" alt="Flora do Pantanal">
+                    <div class="gallery-overlay">
+                        <h3>Vegetação do Pantanal</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="floracao.jpeg" alt="Floração">
+                    <div class="gallery-overlay">
+                        <h3>Floração Típica</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Aliança Verde MS</h3>
+                    <p style="margin-top: 1rem; font-weight: bold;">Prefeitura de Brasilândia MS</p>
+                    <img src="imagem cidade.png" alt="Logo de Brasilândia-MS" style="height: 50px; margin-top: 0.5rem; margin-bottom: 1rem;">
+                    <p>Nosso objetivo é promover o conhecimento e conservação das espécies nativas do Mato Grosso do Sul.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#about">Sobre</a></li>
+                        <li><a href="#biomas">Biomas</a></li>
+                        <li><a href="#plants">Espécies</a></li>
+                        <li><a href="#map">Distribuição</a></li>
+                        <li><a href="#gallery">Galeria</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Brasilândia, Mato Grosso do Sul, MS</p>
+                    <p><i class="fas fa-envelope"></i> .......</p>
+                    <p><i class="fas fa-phone"></i> (67) xxxxx</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Thyesko Menão - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animação de scroll para os cards das plantas e biomas
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.plant-card, .bioma-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            cards.forEach(card => {
+                observer.observe(card);
+            });
+            
+            // Smooth scroll para links internos
+            document.querySelectorAll('nav a, .btn').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('href').startsWith('#')) {
+                        e.preventDefault();
+                        const targetId = this.getAttribute('href');
+                        const targetElement = document.querySelector(targetId);
+                        
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
